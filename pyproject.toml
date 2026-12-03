@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xenium-pipeline"
+version = "0.1.0"
+description = "10x Xenium spatial transcriptomics analysis (Scanpy + Squidpy) with a web interface for biologists"
+requires-python = ">=3.11"
+dependencies = [
+    "scanpy>=1.11", "squidpy>=1.6", "anndata>=0.10", "numpy", "pandas", "scipy", "scikit-learn",
+    "harmonypy", "leidenalg", "igraph", "matplotlib", "h5py", "pyarrow",
+]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.50", "filelock"]
+dev = ["pytest", "nbformat", "nbclient", "ipykernel"]
+
+[tool.setuptools.packages.find]
+include = ["xenium_pipeline*", "xenium_app*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+filterwarnings = ["ignore"]
